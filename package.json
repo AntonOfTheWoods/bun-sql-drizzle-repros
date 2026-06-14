@@ -1,0 +1,15 @@
+{
+  "name": "bun-sql-drizzle-repros",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "all": "bash run.sh"
+  },
+  "dependencies": {
+    "drizzle-orm": "1.0.0-rc.2",
+    "postgres": "^3.4.9"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14"
+  }
+}

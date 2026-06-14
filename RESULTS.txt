@@ -1,0 +1,33 @@
+
+=== ISSUE 1 — scalar jsonb/json insert (drizzle) ===
+drizzle-orm@1.0.0-rc.2 | bun 1.3.14
+  postgres-js -> PASS  {"doc":{"a":1,"nested":{"b":2}},"body":{"c":3}}
+  bun-sql     -> FAIL  [ERR_POSTGRES_SERVER_ERROR] invalid input syntax for type json
+
+=== ISSUE 1 discriminator — jsonb[] array insert (drizzle) ===
+drizzle-orm@1.0.0-rc.2 | bun 1.3.14
+  postgres-js -> PASS  {"doc_arr":[{"a":1},{"b":2}]}
+  bun-sql     -> PASS  {"doc_arr":[{"a":1},{"b":2}]}
+
+=== CONTROL — Date -> timestamptz insert (drizzle) ===
+drizzle-orm@1.0.0-rc.2 | bun 1.3.14
+  postgres-js -> PASS  ts=2026-05-20T00:00:00.000Z
+  bun-sql     -> PASS  ts=2026-05-20T00:00:00.000Z
+
+=== ISSUE 2 — raw Bun SQL Date/object binding ===
+drizzle-orm@1.0.0-rc.2 | bun 1.3.14
+  -- postgres-js --
+    rawDate     -> PASS
+    rawObject   -> PASS
+    stringifyCast -> PASS
+    isoString   -> PASS
+  -- bun-sql --
+    rawDate     -> FAIL  [ERR_POSTGRES_SERVER_ERROR] time zone "gmt+0800" not recognized
+    rawObject   -> FAIL  [ERR_POSTGRES_SERVER_ERROR] invalid input syntax for type json
+    stringifyCast -> PASS
+    isoString   -> PASS
+
+=== ISSUE 3 — bun-sql migrate() support ===
+drizzle-orm@1.0.0-rc.2 | bun 1.3.14
+  postgres-js -> PASS  {"id":1,"label":"migrated"}
+  bun-sql     -> PASS  {"id":1,"label":"migrated"}
